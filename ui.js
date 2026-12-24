@@ -43,7 +43,7 @@ function conv(){const t=$("in").value.trim()||S.done;if(!t)return;const r=ev(t,t
 const C=(t,v,c)=>btn("cpad",t,typeof v==="function"?v:()=>edit("in",v),c);
 const cv=C("Conv",conv,"yellow");cv.style.gridColumn="span 4";
 for(const[u,sp]of[["mm",5],["cm",5],["m",5],["yd",5]]){unitK[u]=C(u,()=>setMode(u));unitK[u].style.gridColumn="span "+sp}
-C("On/C",()=>{$("in").value="";S.done="";S.h0=[];hist();show("","","");save()},"red");
+C("On/C",()=>{$("in").value="";S.done="";show("","","");save()},"red");
 C("Feet '","'");C('Inch "','"');C("/","/");C("Space"," ");C("⌫",null,"dark_");
 C("Ans",()=>S.ans&&edit("in",S.ans),"green");for(const k of"789")C(k,k);C("÷","/","dark_");
 C("(","(");for(const k of"456")C(k,k);C("×","*","dark_");
