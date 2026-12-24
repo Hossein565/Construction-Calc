@@ -43,7 +43,7 @@ function conv(){const t=$("in").value.trim()||S.done;if(!t)return;const r=ev(t,t
 const C=(t,v,c)=>btn("cpad",t,typeof v==="function"?v:()=>edit("in",v),c);
 const cv=C("Conv",conv,"yellow");cv.style.gridColumn="span 4";
 for(const[u,sp]of[["mm",5],["cm",5],["m",5],["yd",5]]){unitK[u]=C(u,()=>setMode(u));unitK[u].style.gridColumn="span "+sp}
-C("On/C",()=>{$("in").value="";S.done="";show("","","");save()},"red");
+C("On/C",()=>{$("in").value="";S.done="";S.h0=[];hist();show("","","");save()},"red");
 C("Feet '","'");C('Inch "','"');C("/","/");C("Space"," ");C("⌫",null,"dark_");
 C("Ans",()=>S.ans&&edit("in",S.ans),"green");for(const k of"789")C(k,k);C("÷","/","dark_");
 C("(","(");for(const k of"456")C(k,k);C("×","*","dark_");
@@ -77,6 +77,6 @@ function hist(){for(const n of[0,1]){$("h"+n).textContent="";for(const a of S["h
  d.onclick=()=>{if(n)recall(a);else{$("in").value=a[0];save()}};$("h"+n).appendChild(d)}}}
 $("in").value=S.in;$("uin").value=S.uin;
 $("in").onkeydown=e=>{if(e.key==="Enter"&&$("in").value.trim())run($("in").value,true)};
-hist();style();upd();tab(+document.body.dataset.tab);paint();if(S.done)run(S.done);
+S.h0=[];hist();style();upd();tab(+document.body.dataset.tab);paint();if(S.done)run(S.done);
 addEventListener("pagehide",()=>{S.y=scrollY;save()});scrollTo(0,S.y);
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js");
