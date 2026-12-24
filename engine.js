@@ -7,7 +7,7 @@ const SUF={in:'"',inf:'"',ft:"'",yd:" yd",mm:" mm",cm:" cm",m:" m"};
 const trim=(x,n=4)=>{const s=x.toFixed(n).replace(/\.?0+$/,m=>m.includes(".")?"":m);const t=s.includes(".")?s.replace(/0+$/,"").replace(/\.$/,""):s;return t==="-0"?"0":t};
 function parse(text,unit){
  const s=text.trim().replace(/[′’‘]/g,"'").replace(/[″”“]/g,'"').replace(/×/g,"*").replace(/÷/g,"/").replace(/[−–]/g,"-").replace(/''/g,'"');
- let i=0;const spans=[];
+ let i=0,lastU=null;const spans=[];
  const err=m=>{throw Error(m+" (position "+(i+1)+")")};
  const ws=()=>{while(s[i]===" "||s[i]==="\t")i++},peek=()=>(ws(),s[i]||"");
  const take=re=>{re.lastIndex=i;const m=re.exec(s);return m};
@@ -26,7 +26,7 @@ function parse(text,unit){
   if(c==='"'){i++;return{v:add(tot,q),d:1}}
   if(feet)return{v:add(tot,q),d:1};
   return{v:q,d:0,bare:true}}}
- function literal(){ws();const a=i,q=raw();let b=i;while(b>a&&s[b-1]===" ")b--;q.si=spans.length;spans.push([a,b,q]);return q}
+ function literal(){ws();const a=i,q=raw();let b=i;while(b>a&&s[b-1]===" ")b--;if(q.d===1){const t=s.slice(a,b),m=t.match(/(mm|cm|yds?|m)$/);lastU=m?m[1]:t.endsWith("'")?"ft":"in"}q.si=spans.length;spans.push([a,b,q]);return q}
  function factor(){const c=peek();
   if(c==="-"||c==="+"){i++;const f=factor();return c==="-"?{...f,v:neg(f.v)}:f}
   if(c==="("){i++;const v=expr();if(peek()!==")")err("Missing ')'");i++;return v}
@@ -39,7 +39,8 @@ function parse(text,unit){
    else{if(!r.v.n)err("Division by zero");if(v.d<r.d)err("Cannot divide a number by a length");v={v:div(v.v,r.v),d:v.d-r.d}}});
   i=ends[ends.length-1];return v}
  function expr(){let v=term();while(peek()==="+"||peek()==="-"){const op=s[i++],r=term();
-  if(v.d!==r.d)err("Cannot add/subtract a length and a plain number");v={v:add(v.v,op==="+"?r.v:neg(r.v)),d:v.d}}return v}
+  let w=r;if(v.d!==r.d){if(v.d+r.d!==1||!lastU)err("Cannot add/subtract a length and a plain number");
+   const fix=x=>{const y={v:mul(x.v,PER[lastU]),d:1};if(x.bare&&x.si!=null)spans[x.si]=[spans[x.si][0],spans[x.si][1],y];return y};if(v.d)w=fix(w);else v=fix(v)}v={v:add(v.v,op==="+"?w.v:neg(w.v)),d:v.d}}return v}
  if(!s)throw Error("Empty input");const q=expr();if(peek())err("Unexpected '"+s[i]+"'");return{q,s,spans}}
 function frac(v,den,feet){const ng=v.n<0n,D=BigInt(den),a=ng?-v.n:v.n,u=(2n*a*D+v.d)/(2n*v.d);
  let ft=0n,rem=u;if(feet){ft=u/(12n*D);rem=u%(12n*D)}
