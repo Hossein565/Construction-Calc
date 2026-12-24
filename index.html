@@ -42,6 +42,7 @@ main{padding-bottom:4px}
 .row button{min-height:38px}
 #cpad{grid-template-columns:repeat(60,minmax(0,1fr));column-gap:2px}#cpad button{padding:0;min-width:0;grid-column:span 12}#cpad button:first-child{grid-column:span 12!important}#cpad button:nth-child(n+2):nth-child(-n+5){grid-column:span 9!important}#cpad button:nth-child(6){grid-column:span 12}
 #cpad button:nth-child(10){background:#3f7cac;color:#fff}
+@media (min-width:500px){body{min-height:100vh;display:flex;flex-direction:column;justify-content:center}main{width:100%;max-width:440px;margin:auto}#p0:not([hidden]){min-height:min(880px,calc(100vh - 16px))}}
 </style></head><body data-tab="0">
 <main>
 
